@@ -1,3 +1,5 @@
+// Group Members: Espada, Jensel John & Garcia, John Benedict
+
 #include <time.h>
 #include "helper.c"
 
