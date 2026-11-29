@@ -28,36 +28,48 @@ The kernel computes the single-precision SAXPY operation across vectors of lengt
 * **x86-64 SIMD Requirement:**
   * Implemented using functional scalar SIMD registers (`XMM0`, `XMM1`, etc.) and scalar SIMD floating-point instructions (`MOVSS`, `MULSS`, `ADDSS`).
 * **Benchmarking & Verification:**
-  * Only the kernel execution portion is timed across **30 runs** per vector size (n = 2<sup>20</sup>, n = 2<sup>24</sup>, and n = 2<sup>30</sup>, or n = 2<sup>28</sup> / 2<sup>29</sup> depending on system RAM) to compute average execution time.
+  * Only the kernel execution portion is timed across **30 runs** per vector size (n = 2<sup>20</sup>, n = 2<sup>24</sup>, and n = 2<sup>28</sup>) to compute average execution time.
   * The x86-64 assembly kernel output is validated against the C kernel ("sanity check" reference) to confirm numerical correctness.
 
 ---
-
-## Repository Structure
-
-## How to Build and Run
 
 ## Comparative Execution Time & Performance Analysis
 
 ### Average Execution Time (30 Runs)
 
-*Note: Replace the placeholder values below with your actual recorded benchmark averages.*
-
 | Vector Size (`n`) | C Kernel Avg. Time (ms) | x86-64 Assembly Kernel Avg. Time (ms) | Speedup / Ratio |
 | :--- | :---: | :---: | :---: |
-| **2<sup>20</sup>** ($1,048,576$) | `[0.0000 ms]` | `[0.0000 ms]` | `[0.00x]` |
-| **2<sup>24</sup>** ($16,777,216$) | `[0.0000 ms]` | `[0.0000 ms]` | `[0.00x]` |
-| **2<sup>30</sup>** ($1,073,741,824$)* | `[0.0000 ms]` | `[0.0000 ms]` | `[0.00x]` |
+| **2<sup>20</sup>** ($1,048,576$) | `[1.1667 ms]` | `[1.9000 ms]` | `[0.61x]` |
+| **2<sup>24</sup>** ($16,777,216$) | `[19.2667 ms]` | `[30.6000 ms]` | `[0.63x]` |
+| **2<sup>28</sup>** ($268,435,456$) | `[405.8330 ms]` | `[531.9000 ms]` | `[0.76x]` |
 
-*\*If n = 2<sup>30</sup> exceeded system memory limits, update this row to 2<sup>28</sup> or 2<sup>29</sup> accordingly.*
+*Note: Our RAM was unable to handle n=2<sup>30</sup>, so we opted for n=2<sup>28</sup> instead.*
 
 ### Performance Analysis
 
+On average of the three vector sizes, the *x86-64 assembly language* performed **0.67×** slower than the *C program*. 
+
+<ins>[Some](https://blogs.sw.siemens.com/embedded-software/2013/02/18/why-c-is-faster-than-assembly/)</ins> <ins>[resources](https://www.quora.com/Why-is-programming-in-C-considered-easier-and-more-efficient-than-assembly-even-though-assembly-is-a-simpler-language)</ins> suggest the idea of making use of all the bits in an SIMD register, and performing multiple computations in a single pass of a loop. Our implementation in assembly only computes one vector element per pass of a loop, and thus is unoptimal. On the other hand, modern C compilers have gotten more optimized over the years and are easily able to generate more "optimal" assembly code during compilation.
+
+<sub>p.s: the idea was also mentioned by sir in class in passing!!</sub>
+
+---
+
 ## Program Output & Correctness Check
 
-### 1. C Version Output & Correctness Check
+### 1. Vector Size = 2<sup>20</sup> with Correctness Check
 
-### 2. x86-64 Assembly Version Output & Correctness Check
+![Results of Vector Size = 2^20](images/n20.png)
+
+### 2. Vector Size = 2<sup>24</sup> with Correctness Check
+
+![Results of Vector Size = 2^24](images/n24.png)
+
+### 3. Vector Size = 2<sup>28</sup> with Correctness Check
+
+![Results of Vector Size = 2^28](images/n28.png)
+
+
 
 ## Video Walkthrough
 
