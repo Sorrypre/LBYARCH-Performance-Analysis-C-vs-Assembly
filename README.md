@@ -8,8 +8,13 @@ An x86-to-C interface programming project implementing the single-precision **SA
 ---
 
 ## Group Members
-* **Jensel John Espada**
-* **John Benedict Garcia**
+* **Mr. Jensel John Espada**
+* **Mr. John Benedict Garcia**
+
+---
+
+## Professor
+* **Mr. Jonathan Cempron**
 
 ---
 
