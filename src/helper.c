@@ -81,7 +81,7 @@ void print_stats(int runs, double total_c_ms, double total_asm_ms) {
     printf("Assembly Average Execution Time (%d runs): %.4f ms\n", runs, avg_exec_time_asm);
 
     if (asm_c_ratio == 1) {
-        printf("Verdict:c Assembly is the same speed as C.\n");
+        printf("Verdict: Assembly is the same speed as C.\n");
     } else if (asm_c_ratio > 1) {
         printf("Verdict: Assembly is %.4fx faster than C.\n", asm_c_ratio);
     } else {
