@@ -39,9 +39,9 @@ The kernel computes the single-precision SAXPY operation across vectors of lengt
 
 | Vector Size (`n`) | C Kernel Avg. Time (ms) | x86-64 Assembly Kernel Avg. Time (ms) | Speedup / Ratio |
 | :--- | :---: | :---: | :---: |
-| **2<sup>20</sup>** ($1,048,576$) | `[1.1667 ms]` | `[1.9000 ms]` | `[0.61x]` |
-| **2<sup>24</sup>** ($16,777,216$) | `[19.2667 ms]` | `[30.6000 ms]` | `[0.63x]` |
-| **2<sup>28</sup>** ($268,435,456$) | `[405.8330 ms]` | `[531.9000 ms]` | `[0.76x]` |
+| **2<sup>20</sup>** ($1,048,576$) | `[3.1000 ms]` | `[5.4333 ms]` | `[1.7527x]` |
+| **2<sup>24</sup>** ($16,777,216$) | `[49.9667 ms]` | `[79.6333 ms]` | `[1.5937x]` |
+| **2<sup>28</sup>** ($268,435,456$) | `[836.7667 ms]` | `[1216.1000 ms]` | `[1.4533x]` |
 
 *Note: Our RAM was unable to handle n=2<sup>30</sup>, so we opted for n=2<sup>28</sup> instead.*
 
