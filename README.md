@@ -37,11 +37,11 @@ The kernel computes the single-precision SAXPY operation across vectors of lengt
 
 ### Average Execution Time (30 Runs)
 
-| Vector Size (`n`) | C Kernel Avg. Time (ms) | x86-64 Assembly Kernel Avg. Time (ms) | Speedup / Ratio |
+| Vector Size (`n`) | C Kernel Avg. Time (ms) | x86-64 Assembly Kernel Avg. Time (ms) | x86-64 Assembly Vs C Time Comparison |
 | :--- | :---: | :---: | :---: |
-| **2<sup>20</sup>** ($1,048,576$) | `[3.1000 ms]` | `[5.4333 ms]` | `[1.7527x]` |
-| **2<sup>24</sup>** ($16,777,216$) | `[49.9667 ms]` | `[79.6333 ms]` | `[1.5937x]` |
-| **2<sup>28</sup>** ($268,435,456$) | `[836.7667 ms]` | `[1216.1000 ms]` | `[1.4533x]` |
+| **2<sup>20</sup>** ($1,048,576$) | `[3.1000 ms]` | `[5.4333 ms]` | `[1.7527x]` slower |
+| **2<sup>24</sup>** ($16,777,216$) | `[49.9667 ms]` | `[79.6333 ms]` | `[1.5937x]` slower|
+| **2<sup>28</sup>** ($268,435,456$) | `[836.7667 ms]` | `[1216.1000 ms]` | `[1.4533x]` slower|
 
 *Note: Our RAM was unable to handle n=2<sup>30</sup>, so we opted for n=2<sup>28</sup> instead.*
 
@@ -75,4 +75,4 @@ On average of the three vector sizes, the *x86-64 assembly language* performed *
 
 Watch the 5–10 minute walkthrough covering our C and x86-64 source code, compilation setup in Visual Studio, and live program execution:
 
-* **[Watch the Demo Video (Google Drive / YouTube Link)](https://your-video-link-here.com)**
+* **[Watch the Demo Video Here! (YouTube Link)](https://youtu.be/7EuMiPvd7W8?si=-bPE4Eac8YfJRIIb)**
