@@ -70,3 +70,19 @@ void printSanityCheckTitle() {
 void printEndLine() {
     printf("=======================================================\n\n\n");
 }
+
+void print_stats(int runs, double total_c_ms, double total_asm_ms) {
+    double avg_exec_time_c = total_c_ms / runs;
+    double avg_exec_time_asm = total_asm_ms / runs;
+    double asm_c_ratio = avg_exec_time_c / avg_exec_time_asm;
+    printf("C Average Execution Time (%d runs): %.4f ms\n", runs,  avg_exec_time_c);
+    printf("Assembly Average Execution Time (%d runs): %.4f ms\n", runs, avg_exec_time_asm);
+
+    if (asm_c_ratio == 1) {
+        printf("Verdict:c Assembly is the same speed as C.\n");
+    } else if (asm_c_ratio > 1) {
+        printf("Verdict: Assembly is %.4fx faster than C.\n", asm_c_ratio);
+    } else {
+        printf("Verdict: Assembly is %.4fx slower than C.\n", avg_exec_time_asm / avg_exec_time_c);
+    }
+}

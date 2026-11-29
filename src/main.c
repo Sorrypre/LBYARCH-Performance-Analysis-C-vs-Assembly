@@ -42,9 +42,7 @@ void runEachVectorSize(int power) {
     }
 
     printAverageExecTitle(runs);
-    printf("C Average Execution Time (30 runs): %.4f ms\n", total_c_ms / runs);
-    printf("Assembly Average Execution Time (30 runs): %.4f ms\n", total_asm_ms / runs);
-
+    print_stats(runs, total_c_ms, total_asm_ms);
 
     printSanityCheckTitle();
     printFirstTenVal(Z_c, "C");
