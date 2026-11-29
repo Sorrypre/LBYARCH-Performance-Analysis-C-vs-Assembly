@@ -1,3 +1,6 @@
+<img width="960" height="540" alt="LBYARCH_FINAL_VID_MP2-Cover" src="https://github.com/user-attachments/assets/41f9722b-156d-4eb4-8c7a-9180786b1080" />
+
+
 # x86-to-C Interface Programming Project: SAXPY Kernel
 
 An x86-to-C interface programming project implementing the single-precision **SAXPY** (`A * X + Y`) vector operation in both **C** and **x86-64 Assembly** using functional scalar SIMD registers and scalar SIMD floating-point instructions, complete with 30-run kernel benchmarking and numerical correctness verification.
